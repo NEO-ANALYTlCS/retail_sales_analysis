@@ -2,17 +2,18 @@
 -- RETAIL SALES DATABASE SCHEMA
 -- ============================
 
-CREATE TABLE brands (
+CREATE TABLE IF NOT EXISTS brands (
   brand_id SERIAL PRIMARY KEY,
   brand_name VARCHAR(100) NOT NULL
 );
 
-CREATE TABLE categories (
+
+CREATE TABLE IF NOT EXISTS categories (
   category_id SERIAL PRIMARY KEY,
   category_name VARCHAR(100) NOT NULL
 );
 
-CREATE TABLE products (
+CREATE TABLE IF NOT EXISTS products (
   product_id SERIAL PRIMARY KEY,
   product_name VARCHAR(255) NOT NULL,
   brand_id INT REFERENCES brands(brand_id),
@@ -21,7 +22,7 @@ CREATE TABLE products (
   list_price DECIMAL(10,2)
 );
 
-CREATE TABLE customers (
+CREATE TABLE IF NOT EXISTS customers (
   customer_id SERIAL PRIMARY KEY,
   first_name VARCHAR(100),
   last_name VARCHAR(100),
@@ -33,7 +34,7 @@ CREATE TABLE customers (
   zip_code VARCHAR(20)
 );
 
-CREATE TABLE stores (
+CREATE TABLE IF NOT EXISTS stores (
   store_id SERIAL PRIMARY KEY,
   store_name VARCHAR(255),
   phone VARCHAR(20),
@@ -44,7 +45,7 @@ CREATE TABLE stores (
   zip_code VARCHAR(20)
 );
 
-CREATE TABLE staffs (
+CREATE TABLE IF NOT EXISTS staffs (
   staff_id SERIAL PRIMARY KEY,
   first_name VARCHAR(100),
   last_name VARCHAR(100),
@@ -55,7 +56,7 @@ CREATE TABLE staffs (
   manager_id INT
 );
 
-CREATE TABLE orders (
+CREATE TABLE IF NOT EXISTS orders (
   order_id SERIAL PRIMARY KEY,
   customer_id INT REFERENCES customers(customer_id),
   order_status VARCHAR(50),
@@ -66,7 +67,7 @@ CREATE TABLE orders (
   staff_id INT REFERENCES staffs(staff_id)
 );
 
-CREATE TABLE order_items (
+CREATE TABLE IF NOT EXISTS order_items (
   order_id INT REFERENCES orders(order_id),
   item_id INT,
   product_id INT REFERENCES products(product_id),
@@ -76,7 +77,7 @@ CREATE TABLE order_items (
   PRIMARY KEY (order_id, item_id)
 );
 
-CREATE TABLE stocks (
+CREATE TABLE IF NOT EXISTS stocks (
   store_id INT REFERENCES stores(store_id),
   product_id INT REFERENCES products(product_id),
   quantity INT,

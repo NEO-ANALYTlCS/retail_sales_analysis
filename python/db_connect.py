@@ -2,6 +2,7 @@ import psycopg2
 from psycopg2 import sql
 from config import DB_CONFIG
 
+
 def connect_to_db():
     try:
         connection = psycopg2.connect(**DB_CONFIG)
